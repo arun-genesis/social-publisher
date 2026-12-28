@@ -65,6 +65,8 @@ The first Instagram post adds a task called **Social Publisher** to Windows Task
 
 Sign-ins and the queue are in `.social-publisher` in your Windows user folder. The sign-in files are not encrypted, so do not share that folder. To disconnect, remove the app's access in your Google or Facebook account settings.
 
+By using the YouTube tools you agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's [Privacy Policy](https://policies.google.com/privacy) covers what Google does with the requests.
+
 ## For developers
 
 Needs Node 20 or later. There is nothing to install.
@@ -72,7 +74,7 @@ Needs Node 20 or later. There is nothing to install.
 - `npm test` runs everything against local stand-ins for Google and Meta, so it never touches a real account. On Windows it also briefly adds and removes a test task in Task Scheduler.
 - `npm run pack` builds `social-publisher.mcpb`.
 
-The tools are listed in `server/mcp.js` and in `manifest.json`, and a test checks that the two match. Bug reports and pull requests are welcome. Never put keys, tokens or anything from your `.social-publisher` folder in an issue.
+The tools are listed in `server/mcp.js` and in `manifest.json`, and a test checks that the two match. Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version. Never put keys, tokens or anything from your `.social-publisher` folder in an issue.
 
 ## License
 

@@ -45,6 +45,13 @@ test('the manifest lists every tool', async () => {
   assert.deepEqual(result.tools.map((tool) => tool.name), manifest.tools.map((tool) => tool.name));
 });
 
+test('the versions match', async () => {
+  const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
+  const { result } = await createHandler({})({ id: 1, method: 'initialize' });
+  const { version } = read('manifest.json');
+  assert.deepEqual([result.serverInfo.version, read('package.json').version], [version, version]);
+});
+
 test('answers over standard input and output, with empty settings', async (t) => {
   const child = spawn(process.execPath, [process.env.SERVER ?? fileURLToPath(new URL('../server/index.js', import.meta.url))], {
     env: { ...process.env, SOCIAL_PUBLISHER_HOME: folder(), GOOGLE_CLIENT_ID: '${user_config.google_client_id}', META_APP_ID: '' },

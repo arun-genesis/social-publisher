@@ -4,3 +4,5 @@ test/
 .gitattributes
 *.mcpb
 README.md
+CHANGELOG.md
+CONTRIBUTING.md
