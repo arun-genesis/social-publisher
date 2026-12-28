@@ -1,0 +1,154 @@
+{
+  "manifest_version": "0.3",
+  "name": "social-publisher",
+  "display_name": "Social Publisher",
+  "version": "1.1.0",
+  "description": "Uploads, schedules and measures your own YouTube and Instagram posts through Google's and Meta's official APIs, with no service in between.",
+  "author": {
+    "name": "arun-genesis",
+    "url": "https://github.com/arun-genesis"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arun-genesis/social-publisher"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "GOOGLE_CLIENT_ID": "${user_config.google_client_id}",
+        "GOOGLE_CLIENT_SECRET": "${user_config.google_client_secret}",
+        "META_APP_ID": "${user_config.meta_app_id}",
+        "META_APP_SECRET": "${user_config.meta_app_secret}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "status",
+      "description": "Shows which accounts are connected and whether the Instagram timer is on"
+    },
+    {
+      "name": "connect_youtube",
+      "description": "Signs in to a YouTube channel, one at a time, and keeps them all"
+    },
+    {
+      "name": "connect_instagram",
+      "description": "Signs in to your Instagram account"
+    },
+    {
+      "name": "youtube_upload",
+      "description": "Uploads or schedules a YouTube video"
+    },
+    {
+      "name": "youtube_upload_status",
+      "description": "Follows running uploads"
+    },
+    {
+      "name": "youtube_my_videos",
+      "description": "Lists your videos with their numbers"
+    },
+    {
+      "name": "youtube_update_video",
+      "description": "Changes title, description, tags, visibility, schedule or thumbnail"
+    },
+    {
+      "name": "youtube_analytics",
+      "description": "Private YouTube Analytics reports"
+    },
+    {
+      "name": "youtube_thumbnail_clicks",
+      "description": "Thumbnail impressions and click rate"
+    },
+    {
+      "name": "youtube_playlists",
+      "description": "Lists your playlists"
+    },
+    {
+      "name": "youtube_add_to_playlist",
+      "description": "Adds a video to a playlist"
+    },
+    {
+      "name": "youtube_comments",
+      "description": "Reads YouTube comments"
+    },
+    {
+      "name": "youtube_reply",
+      "description": "Replies to a YouTube comment"
+    },
+    {
+      "name": "instagram_post",
+      "description": "Posts or schedules a reel, picture, carousel or story"
+    },
+    {
+      "name": "instagram_queue",
+      "description": "Shows scheduled, failed and finished Instagram posts"
+    },
+    {
+      "name": "instagram_change_queued",
+      "description": "Moves, edits or cancels a scheduled Instagram post"
+    },
+    {
+      "name": "instagram_my_posts",
+      "description": "Lists your posts with their numbers"
+    },
+    {
+      "name": "instagram_insights",
+      "description": "Totals for your Instagram account"
+    },
+    {
+      "name": "instagram_comments",
+      "description": "Reads Instagram comments"
+    },
+    {
+      "name": "instagram_reply",
+      "description": "Replies to an Instagram comment"
+    },
+    {
+      "name": "instagram_look_up",
+      "description": "Public numbers of another professional account"
+    }
+  ],
+  "user_config": {
+    "google_client_id": {
+      "type": "string",
+      "title": "Google client ID",
+      "description": "For YouTube. Ends in .apps.googleusercontent.com",
+      "required": false
+    },
+    "google_client_secret": {
+      "type": "string",
+      "title": "Google client secret",
+      "description": "For YouTube. Only sent to Google.",
+      "sensitive": true,
+      "required": false
+    },
+    "meta_app_id": {
+      "type": "string",
+      "title": "Meta app ID",
+      "description": "For Instagram. Leave empty to use YouTube only.",
+      "required": false
+    },
+    "meta_app_secret": {
+      "type": "string",
+      "title": "Meta app secret",
+      "description": "For Instagram. Only sent to Meta.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
+}

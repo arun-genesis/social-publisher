@@ -1,0 +1,20 @@
+{
+  "name": "social-publisher",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Claude desktop extension that uploads, schedules and measures your own YouTube and Instagram posts through the official APIs.",
+  "license": "MIT",
+  "author": "arun-genesis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arun-genesis/social-publisher.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "pack": "npx @anthropic-ai/mcpb pack . social-publisher.mcpb"
+  }
+}
