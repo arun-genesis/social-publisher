@@ -29,8 +29,8 @@ A plain YouTube API key can only read public data. Uploading and private analyti
 
 1. Open [Google Cloud](https://console.cloud.google.com/) with **the Google account that owns the channel**. Any project that belongs to that account works.
 2. Enable [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com), [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) and [YouTube Reporting API](https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com).
-3. Open the [Personal sign-in page](https://console.cloud.google.com/auth/overview/personal). Personal means that only your own Google account can sign in. Pick the project, or let Google make a new one if yours is not listed. A new project needs the three APIs from step 2 turned on too.
-4. Choose **Desktop app**, agree to Google's policy and continue. Copy the ID and secret into the extension's settings.
+3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) in the same project, press Get started and choose **External**. Then press **Publish app** under Audience: while an app is in testing, sign-ins stop working after 7 days. If the button is greyed out, fill in what is missing on the Branding page first. Do not use Google's Personal type, because it refuses channels that have their own account, and it cannot be changed later.
+4. Under Clients, create a client of type **Desktop app**. Copy its ID and secret into the extension's settings. Google shows an "unverified app" warning when you sign in, which is expected for your own app.
 5. Tell Claude "connect my YouTube", sign in and pick a channel. Repeat for each further channel.
 
 With more than one channel connected, Claude has to name the channel for every upload, change and report.
